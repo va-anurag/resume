@@ -1,69 +1,549 @@
+/*
+ * Modelled on the first page of a credit research note: a fixed analyst
+ * column (identity, key data, contact) beside the body of the record.
+ * Polish comes from restraint: one background, one accent, a tight type
+ * scale and a shared column system.
+ */
+
+:root {
+  --paper: #f6f7f5;
+  --ink: #15201c;
+  --text: #2b3632;
+  --muted: #5f6b66;
+  --faint: #8b9690;
+  --rule: #dde3df;
+  --green: #1d5443;
+  --green-tint: #dfe9e3;
+
+  --serif: "Spectral", Georgia, "Times New Roman", serif;
+  --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+
+  /* Shared column for dates and labels in the body */
+  --label-col: 10rem;
+  --label-gap: 2rem;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-    font-family: 'Arial', sans-serif;
-    line-height: 1.6;
-    color: #333;
-    margin: 0;
-    padding: 0;
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-.container {
-    width: 80%;
-    margin: 0 auto;
-    padding: 20px;
+::selection {
+  background: var(--green-tint);
+  color: var(--ink);
 }
 
-header {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-header h1 {
-    font-size: 2.5em;
-    margin: 0;
-    color: #444;
-}
-
-header p {
-    font-size: 1.1em;
-    margin: 5px 0;
-}
-
-section {
-    margin-bottom: 30px;
-}
-
-section h2 {
-    font-size: 1.8em;
-    color: #0056b3;
-    border-bottom: 2px solid #ccc;
-    padding-bottom: 5px;
-}
-
-.job, .education {
-    margin-bottom: 20px;
-}
-
-.job h3, .education h3 {
-    font-size: 1.4em;
-    margin: 0;
-    color: #444;
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
 }
 
 ul {
-    margin: 10px 0;
-    padding: 0 20px;
-}
-
-ul li {
-    margin-bottom: 5px;
-    list-style-type: disc;
+  list-style: none;
 }
 
 a {
-    color: #0056b3;
-    text-decoration: none;
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
 }
 
 a:hover {
-    text-decoration: underline;
+  color: var(--green);
+  text-decoration-color: var(--green);
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Layout */
+
+.layout {
+  display: grid;
+  grid-template-columns: 19rem minmax(0, 1fr);
+  column-gap: 6rem;
+  max-width: 74rem;
+  margin: 0 auto;
+  padding-inline: 3rem;
+}
+
+/* Analyst column */
+
+.side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 5.5rem 0 3rem;
+}
+
+.name {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 2.75rem;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.charters {
+  margin-top: 0.5rem;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  font-variant-caps: all-small-caps;
+  color: var(--green);
+}
+
+.position {
+  margin-top: 1.5rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.city {
+  color: var(--muted);
+}
+
+.toc {
+  margin-top: 3.25rem;
+}
+
+.toc li + li {
+  margin-top: 0.15rem;
+}
+
+.toc a {
+  display: inline-block;
+  padding: 0.2rem 0 0.2rem 0.9rem;
+  border-left: 2px solid var(--rule);
+  font-size: 0.9375rem;
+  color: var(--faint);
+  text-decoration: none;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.toc a:hover {
+  color: var(--ink);
+}
+
+.toc a[aria-current="true"] {
+  color: var(--ink);
+  border-left-color: var(--green);
+}
+
+/* Key data box, as on a research note */
+
+.keydata {
+  border-top: 1px solid var(--ink);
+  font-size: 0.875rem;
+}
+
+.keydata div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.keydata dt {
+  color: var(--muted);
+}
+
+.keydata dd {
+  font-weight: 500;
+  color: var(--ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.contact {
+  margin-top: 1.75rem;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.contact li + li {
+  margin-top: 0.2rem;
+}
+
+.save-pdf {
+  margin-top: 1.5rem;
+  padding: 0.5rem 0.9rem;
+  font: 500 0.875rem/1 var(--sans);
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.save-pdf:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* Body */
+
+.body {
+  max-width: 42rem;
+  padding: 5.5rem 0 8rem;
+}
+
+.block + .block {
+  margin-top: 4.5rem;
+}
+
+.block-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 1.75rem;
+}
+
+.lead {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.intro {
+  margin-top: 1.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* Rows share the label column: dates, practice names, "Charters" */
+
+.row,
+.practice div {
+  display: grid;
+  grid-template-columns: var(--label-col) minmax(0, 1fr);
+  column-gap: var(--label-gap);
+}
+
+.row + .row {
+  margin-top: 2.5rem;
+}
+
+.when {
+  padding-top: 0.3rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.org {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.org-next {
+  margin-top: 1rem;
+}
+
+.pos {
+  color: var(--text);
+}
+
+.when .loc {
+  color: var(--faint);
+}
+
+.points {
+  margin-top: 0.85rem;
+}
+
+.points li {
+  position: relative;
+  padding-left: 1.1rem;
+  text-wrap: pretty;
+}
+
+.points li + li {
+  margin-top: 0.4rem;
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 0.45rem;
+  height: 1px;
+  background: var(--green);
+}
+
+.practice div + div {
+  margin-top: 1rem;
+}
+
+.practice dt {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--green);
+}
+
+.competencies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.competencies li {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Tablet and phone: the analyst column becomes a header */
+
+@media screen and (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 44rem;
+    padding-inline: 1.5rem;
+  }
+
+  .side {
+    position: static;
+    height: auto;
+    overflow: visible;
+    gap: 2.25rem;
+    padding: 3.5rem 0 0;
+  }
+
+  .toc {
+    display: none;
+  }
+
+  .side-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+
+  .contact {
+    margin-top: 0;
+  }
+
+  .save-pdf {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 1rem;
+  }
+
+  .body {
+    padding: 3.5rem 0 5rem;
+  }
+
+  .block + .block {
+    margin-top: 3.5rem;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  :root {
+    --label-col: 1fr;
+  }
+
+  .name {
+    font-size: 2.375rem;
+  }
+
+  .side-bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact {
+    margin-top: 1.5rem;
+  }
+
+  .save-pdf {
+    grid-column: 1;
+  }
+
+  .lead {
+    font-size: 1.5rem;
+  }
+
+  .row,
+  .practice div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .when {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+    padding-top: 0;
+    margin-bottom: 0.2rem;
+  }
+
+  .competencies {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+/* Print / Save as PDF: keeps the research-note column on page one */
+
+@page {
+  size: A4;
+  margin: 15mm 14mm;
+}
+
+@media print {
+  html {
+    font-size: 9.5pt;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .layout {
+    grid-template-columns: 46mm minmax(0, 1fr);
+    column-gap: 10mm;
+    max-width: none;
+    padding: 0;
+  }
+
+  .side {
+    position: static;
+    height: auto;
+    overflow: visible;
+    justify-content: flex-start;
+    gap: 2rem;
+    padding: 0;
+  }
+
+  .name {
+    font-size: 2.25rem;
+  }
+
+  .toc,
+  .save-pdf {
+    display: none;
+  }
+
+  .contact a {
+    text-decoration: none;
+  }
+
+  .body {
+    max-width: none;
+    padding: 0;
+  }
+
+  .lead {
+    font-size: 1.45rem;
+  }
+
+  .block + .block {
+    margin-top: 2.25rem;
+  }
+
+  .block-title {
+    margin-bottom: 1rem;
+    break-after: avoid;
+  }
+
+  .row + .row {
+    margin-top: 1.4rem;
+  }
+
+  .org,
+  .pos {
+    break-after: avoid;
+  }
+
+  .points li,
+  .practice div,
+  .competencies {
+    break-inside: avoid;
+  }
+
+  .lead {
+    font-size: 1.35rem;
+  }
+
+  .intro {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .points {
+    margin-top: 0.5rem;
+  }
+
+  .points li + li {
+    margin-top: 0.25rem;
+  }
+
+  :root {
+    --label-col: 8.25rem;
+    --label-gap: 1.25rem;
+  }
 }
